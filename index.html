@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>8 website effects: get the prompts</title>
+<meta name="claude:search" content="A mobile link page listing eight animated website designs, each with a looping video preview and a button that opens its prompt on MotionSites. Dark page with orange accents, like a link-in-bio page.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#0a0a0a;--ink:#f5f5f5;--dim:#9a9a9a;--acc:#ff6b1f;--card:#151515}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Inter Tight",-apple-system,system-ui,sans-serif;overflow-x:clip}
+main{max-width:560px;margin:0 auto;padding:40px 16px 56px}
+h1{font-size:36px;line-height:1.05;font-weight:700;letter-spacing:-.02em;margin:0 0 10px}
+h1 b{color:var(--acc);font-weight:700}
+.sub{color:var(--dim);margin:0 0 28px}
+.card{display:block;background:var(--card);border-radius:20px;overflow:hidden;margin:0 0 18px;color:inherit;text-decoration:none}
+.card video{display:block;width:100%;aspect-ratio:16/9;object-fit:cover;background:#000}
+.row{display:flex;align-items:center;gap:12px;padding:14px 16px}
+.n{color:var(--acc);font-weight:700;font-size:15px;width:26px;flex:none}
+.t{flex:1}
+.t strong{display:block;font-size:18px;font-weight:600;letter-spacing:-.01em}
+.t span{color:var(--dim);font-size:14px}
+.btn{flex:none;background:var(--acc);color:#111;font-weight:700;font-size:14px;padding:10px 14px;border-radius:999px;white-space:nowrap}
+.all{display:block;text-align:center;background:var(--ink);color:#111;font-weight:700;padding:16px;border-radius:999px;text-decoration:none;margin-top:28px}
+.foot{color:var(--dim);text-align:center;font-size:13px;margin-top:14px}
+a:focus-visible{outline:2px solid var(--acc);outline-offset:3px}
+</style>
+</head>
+<body>
+<main>
+<h1><b>Fable 5.2</b> built these<br>8 website effects</h1>
+<p class="sub">Tap any design to get its prompt.</p>
+<div id="list"></div>
+<a class="all" href="https://motionsites.ai">Browse 1,000+ more prompts</a>
+<p class="foot">motionsites.ai</p>
+</main>
+<script>
+{
+const items=[
+["Mossline","Islands that float","moss-island"],
+["Baan","Noodles that twirl","noodle-twirl"],
+["Stride","Every flavor, one swipe","protein-bars"],
+["Maison Vell","A runway in your browser","vell-lookbook"],
+["Vantra","The shoe comes apart","exploded-sneaker-slider"],
+["Talus","Walk into the store","virtual-store"],
+["Verrel","Drag the whole rail","boutique-rail"],
+["Blendy","Fruit everywhere","smoothie-slider"]];
+document.getElementById('list').innerHTML=items.map(([n,c,s],i)=>`<a class="card" href="https://motionsites.ai/design/${s}">
+<video src="v/${i+1}.mp4" poster="v/${i+1}.jpg" autoplay muted loop playsinline preload="metadata"></video>
+<div class="row"><span class="n">${String(i+1).padStart(2,'0')}</span><div class="t"><strong>${n}</strong><span>${c}</span></div><span class="btn">Get prompt</span></div></a>`).join('');
+if(matchMedia('(prefers-reduced-motion: reduce)').matches)document.querySelectorAll('video').forEach(v=>{v.removeAttribute('autoplay');v.pause()});
+}
+</script>
+</body>
+</html>
